@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GuessMaster</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎯 GuessMaster</h1>
+
+    <h3>Smart Number Guessing Game</h3>
+
+    <p>Test your logical thinking skills!</p>
+
+    <form action="/game" method="POST">
+
+        <input
+            type="text"
+            name="player_name"
+            placeholder="Enter your Name"
+            required
+        >
+
+        <br><br>
+
+        <label><strong>Select Difficulty</strong></label>
+
+        <br><br>
+
+        <select name="difficulty">
+
+            <option value="Easy">🟢 Easy (1 - 50)</option>
+
+            <option value="Medium">🟡 Medium (1 - 100)</option>
+
+            <option value="Hard">🔴 Hard (1 - 200)</option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">
+            🚀 Start Game
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>

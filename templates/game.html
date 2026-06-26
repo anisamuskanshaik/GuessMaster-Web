@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuessMaster</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎯 GuessMaster</h1>
+
+    <h2>Welcome, {{ player_name }}!</h2>
+
+    <p><strong>Difficulty:</strong> {{ difficulty }}</p>
+
+    <p>
+        Guess a number between
+        <strong>1</strong> and
+        <strong>{{ max_number }}</strong>
+    </p>
+
+    <p><strong>Attempts Left:</strong> {{ attempts }}</p>
+
+    <!-- Progress Bar -->
+    <div class="progress">
+        <div class="progress-bar"
+             style="width: {{ progress }}%;">
+        </div>
+    </div>
+
+    <p><strong>🏆 Score:</strong> {{ score }}</p>
+
+    {% if message %}
+        <div class="message">
+            <h3>{{ message }}</h3>
+        </div>
+    {% endif %}
+
+    {% if not game_over %}
+
+        <form action="/check_guess" method="POST">
+
+            <input
+                type="number"
+                name="guess"
+                min="1"
+                max="{{ max_number }}"
+                placeholder="Enter your guess"
+                required
+            >
+
+            <br><br>
+
+            <button type="submit">
+                🎯 Guess
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <br>
+
+        <form action="/" method="GET">
+
+            <button type="submit">
+                🔄 Play Again
+            </button>
+
+        </form>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
